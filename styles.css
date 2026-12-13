@@ -1,0 +1,187 @@
+* {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+.card-cont {
+    display: flex;
+    padding: 20px;
+    gap: 15px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    width: 85vw;
+    margin: 0 auto;
+    margin-bottom: 12px;
+}
+
+.plus-vector {
+    width: 60px;
+    height: 60px;
+}
+
+.card {
+    border: 4px solid black;
+    aspect-ratio: 3 / 1;
+    width: 85%;
+    scroll-snap-align: center;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: row;
+    flex-shrink: 0;
+    align-items: center;
+    padding: 10px;
+    overflow: hidden;
+}
+
+.pk-img {
+    width: 85px;
+    height: 85px;
+    flex-shrink: 0;
+    object-fit: contain;
+    border: 2px solid black;
+    border-radius: 12px;
+    margin-right: 10px;
+    background-color: lightblue;
+    box-sizing: border-box;
+}
+
+.card-details {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+    min-width: 0;
+    height: 85px;
+    gap: 6px;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 38px;
+}
+
+.poke-name {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    margin: 0;
+    padding: 0 5px;
+    background-color: lightblue;
+    border-radius: 12px;
+    border: 2px solid black;
+    box-sizing: border-box;
+    font-size: clamp(0.7rem, 2.8vw, 0.95rem);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cttp-cont {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    height: 100%;
+    padding: 0 8px;
+    border: 2px solid black;
+    border-radius: 12px;
+    background-color: lightblue;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+#cttp1, #cttp2 {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+
+#cttp1:not([src]), #cttp2:not([src]),
+#cttp1[src=""], #cttp2[src=""] {
+    display: none;
+}
+
+.move-cont {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    width: 100%;
+    height: 41px;
+    background-color: lightblue;
+    border-radius: 12px;
+    border: 2px solid black;
+    padding: 2px 8px;
+    box-sizing: border-box;
+}
+
+.Mslot {
+    flex: 1 1 calc(50% - 4px);
+    min-width: 0;
+    font-size: clamp(0.75rem, 2.5vw, 0.85rem);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.card1 { background-color: red; }
+.card2 { background-color: blue; }
+.card3 { background-color: green; }
+.card4 { background-color: yellow; }
+.card5 { background-color: purple; }
+.card6 { background-color: orange; }
+
+#poke-modal {
+    border-radius: 12px;
+}
+
+#Tpoke-modal {
+    backdrop-filter: blur(4px);
+    background-color: blanchedalmond;
+    height: 24.08vh;
+    width: 75vw;
+    border-radius: 12px;
+    padding: 0px;
+}
+
+#BPH {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+}
+
+#mi-close {
+    align-self: top;
+    position: absolute; right: 8px; top: 8px;
+}
+
+.team-type {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.moveinputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.moveinputs input {
+    width: 94%;
+}
+
+
+
+
+#tm-weak {
+    border: 4px solid black;
+    border-radius: 12px;
+    display: flex;
+    background-color: antiquewhite;
+}
