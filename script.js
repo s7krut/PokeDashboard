@@ -5,6 +5,28 @@ const Search = document.getElementById("poke-search");
 const pkinput = document.getElementById("poke-input");
 const tpkmodal = document.getElementById('Tpoke-modal');
 const svtm = document.getElementById("savetm");
+
+const typeIcons = {
+    normal:"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/champions/small/1.png" ,
+    fire:"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/champions/small/2.png" ,
+    water:"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/champions/small/3.png" ,
+    electric:"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/champions/small/4.png" ,
+    grass:"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/champions/small/5.png" ,
+    ice:"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/champions/small/6.png" ,
+    fighting:"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/champions/small/7.png" ,
+    poison:"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/champions/small/8.png" ,
+    ground:"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/champions/small/9.png" ,
+    flying:"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/champions/small/10.png" ,
+    psychic:"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/champions/small/11.png" ,
+    bug:"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/champions/small/12.png" ,
+    rock:"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/champions/small/13.png" ,
+    ghost:"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/champions/small/14.png" ,
+    dragon:"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/champions/small/15.png" ,
+    dark:"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/champions/small/16.png" ,
+    steel:"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/champions/small/17.png" ,
+    fairy:"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/champions/small/18.png" ,
+};
+
 let activeIndex = null;
 let UTeam = [null, null, null, null, null, null]
 
@@ -110,7 +132,20 @@ svtm.addEventListener("click", async () => {
     targetCard.innerHTML = "";
     targetCard.appendChild(clone);
 
-    tmwkpupd()
+
+    const weaktypes = tmwkpupd();
+    const wknstmpl = document.getElementById("wknsdispl");
+                const wknsclone = wknstmpl.content.cloneNode(true);
+                const stypecont = wknsclone.querySelector("#stypecont");
+                weaktypes.forEach ((_, index) => {
+                    if (index < 4) {
+                        const BDG = document.createElement("BDG")
+                        BDG.src = typeIcons[weaktypes[0]];
+                        console.log(weaktypes[0])
+                    }
+                })
+                const tmweak = document.getElementById("tmweak")
+                tmweak.replaceChildren(wknsclone)
 
 })
 
@@ -154,15 +189,15 @@ function tmwkpupd() {
                 if (memb.pkweakness[type] === 1) {
                     netrlCounts[type] *= 1;}
                    
+                }     
+                
+    } 
+    const Tcounst = {};       
+                for(const type of typelist) {Tcounst[type] = netrlCounts[type] * imsCounts[type] * wkCounts[type]; 
                 }
-                const TCounst ={};
-                for(const type of typelist) {TCounst[type] = netrlCounts[type] * imsCounts[type] * wkCounts[type]; 
-                }
-                console.log(TCounst)
-    }
-
-
-
+                const weaktypes = typelist.filter(type => Tcounst[type] > 1); 
+                console.log(weaktypes)
+                return weaktypes;
 
 }
 
