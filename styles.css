@@ -191,12 +191,19 @@
     border: none;
     border-radius: 12px;
     display: flex;
+    flex-direction: column;
     background: transparent;
-    align-items: center;
-    gap: 30px;
+    gap: 0px;
+    margin-left: 6px;
 }
 
-#tmweak, #topbar {
+#tmweak {
     box-sizing: border-box;
     width: 100%;
+}
+
+#TeamWeaknessesid {
+    gap: 12px;
+    padding: 0px;
+    margin-left: 6px;
 }

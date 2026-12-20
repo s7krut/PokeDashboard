@@ -52,6 +52,10 @@ const pokemonData = (pname, types) => {
     const prvwsprite = document.getElementById("pk-sprite");
     prvwsprite.src = tmpkdata.sprites.front_default;
     tpkmodal.querySelector("#pk-type").textContent = types;
+//    types.map(slot => )
+// working on replacing with images as image urls for types were added in the beginning now
+    
+//    tpkmodal.querySelector("#pk-typeim").src = 
 }
 
 Search.addEventListener("click", async () => {
@@ -82,12 +86,11 @@ svtm.addEventListener("click", async () => {
     const selectedmoves = userinputs.map(input => {
         if (input=== "") return null;
     const foundmoveslot = tmpkdata.moves.find(slot => slot.move.name ===input);
-    console.log(userinputs)
     if (!foundmoveslot) {
         alert(`"${input}" is not valid move for pkm!?!?!?!`);
         return null
     }
-
+    console.log(foundmoveslot)
     return foundmoveslot.move
     });
 
@@ -96,17 +99,31 @@ svtm.addEventListener("click", async () => {
             const sresp = await fetch (type.url);
             const utpdata = await sresp.json();
             return utpdata;
+            
         }));
 
-        
+    const movedata = await Promise.all(
+        selectedmoves.map(async (move) => {
+            if (move === null) return null;
+            const response = await fetch (move.url);
+            const mvdta = await response.json();
+            console.log(mvdta);
+            return mvdta;
+        })
+
+    )
+    
+    console.log (movedata)
 
     UTeam[activeIndex] = {
         pokemon: tmpkdata,
         moves: selectedmoves,
+        movedata: movedata,
         typedata: rltpdata,
         pkweakness: updtmwaknss(rltpdata), 
     };
         
+    console.log(UTeam)
 
     const targetCard = cards[activeIndex];
     const template = document.getElementById("pkm-tmpl")
@@ -137,11 +154,12 @@ svtm.addEventListener("click", async () => {
     const wknstmpl = document.getElementById("wknsdispl");
                 const wknsclone = wknstmpl.content.cloneNode(true);
                 const stypecont = wknsclone.querySelector("#stypecont");
-                weaktypes.forEach ((_, index) => {
+                weaktypes.forEach ((name, index) => {
                     if (index < 4) {
-                        const BDG = document.createElement("BDG")
-                        BDG.src = typeIcons[weaktypes[0]];
-                        console.log(weaktypes[0])
+                        const BDG = document.createElement("img")
+                        BDG.className = "BDGh";
+                        BDG.src = typeIcons[name];
+                        stypecont.appendChild(BDG)
                     }
                 })
                 const tmweak = document.getElementById("tmweak")
@@ -196,10 +214,11 @@ function tmwkpupd() {
                 for(const type of typelist) {Tcounst[type] = netrlCounts[type] * imsCounts[type] * wkCounts[type]; 
                 }
                 const weaktypes = typelist.filter(type => Tcounst[type] > 1); 
-                console.log(weaktypes)
                 return weaktypes;
 
 }
 
 
- 
+function tmoftpdmg () {
+
+}
