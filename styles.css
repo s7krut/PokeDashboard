@@ -93,7 +93,7 @@
     flex-shrink: 0;
 }
 
-#cttp1, #cttp2 {
+.cttp1, .cttp2 {
     width: 24px;
     height: 24px;
     object-fit: contain;
@@ -101,8 +101,8 @@
 }
 
 
-#cttp1:not([src]), #cttp2:not([src]),
-#cttp1[src=""], #cttp2[src=""] {
+.cttp1:not([src]), .cttp2:not([src]),
+.cttp1[src=""], .cttp2[src=""] {
     display: none;
 }
 

@@ -90,7 +90,6 @@ svtm.addEventListener("click", async () => {
         alert(`"${input}" is not valid move for pkm!?!?!?!`);
         return null
     }
-    console.log(foundmoveslot)
     return foundmoveslot.move
     });
 
@@ -107,13 +106,12 @@ svtm.addEventListener("click", async () => {
             if (move === null) return null;
             const response = await fetch (move.url);
             const mvdta = await response.json();
-            console.log(mvdta);
             return mvdta;
         })
 
     )
     
-    console.log (movedata)
+
 
     UTeam[activeIndex] = {
         pokemon: tmpkdata,
@@ -133,7 +131,7 @@ svtm.addEventListener("click", async () => {
     tmpkdata.types.forEach ((typeInfo, index) => {
         const typeUrl = typeInfo.type.url;
         const typeId = typeUrl.split('/').filter(Boolean).pop();
-        const iconElement = clone.querySelector(`#cttp${index +1}`)
+        const iconElement = clone.querySelector(`.cttp${index +1}`)
         if (iconElement) {
             iconElement.src = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/champions/small/${typeId}.png`
         }
