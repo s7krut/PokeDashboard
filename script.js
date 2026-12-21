@@ -111,14 +111,25 @@ svtm.addEventListener("click", async () => {
 
     )
     
+    const pmovesdata = movedata.filter(move => move !== null && move.damage_class.name !== "status");
 
+    const spmovesdata = await Promise.all(
+        pmovesdata.map(async (move) => {
+            const response = await fetch (move.type.url);
+            const data = await response.json();
+            return data;
+        })
+    )
 
+    
     UTeam[activeIndex] = {
         pokemon: tmpkdata,
         moves: selectedmoves,
         movedata: movedata,
         typedata: rltpdata,
         pkweakness: updtmwaknss(rltpdata), 
+        atkmovetype: spmovesdata,
+        atkmovetypeoffsmth: atktmtpdmg (spmovesdata),
     };
         
     console.log(UTeam)
@@ -162,6 +173,11 @@ svtm.addEventListener("click", async () => {
                 })
                 const tmweak = document.getElementById("tmweak")
                 tmweak.replaceChildren(wknsclone)
+
+    const smthsmth = thingthing();
+    console.log(smthsmth)
+
+
 
 })
 
@@ -217,6 +233,29 @@ function tmwkpupd() {
 }
 
 
-function tmoftpdmg () {
+function atktmtpdmg (smth) {
+    const typelist = ["normal", "fire", "water", "electric", "grass", "ice", "fighting", "poison", "ground", "flying", "psychic", "bug", "rock", "ghost", "dragon", "dark", "steel", "fairy"];
+    const scores = {};
+    for (const type of typelist) {scores[type] = 0;};
+    
+    smth.forEach(thing => {
+        for (const entry of thing.damage_relations?.double_damage_to ?? []){
+            scores[entry.name] += 1;}
+    })
+    return scores;
+}
 
+function thingthing() {
+    const typelist = ["normal", "fire", "water", "electric", "grass", "ice", "fighting", "poison", "ground", "flying", "psychic", "bug", "rock", "ghost", "dragon", "dark", "steel", "fairy"];
+    const scores = {};
+    for (const type of typelist) {scores[type] = 0;};
+    UTeam.forEach((kj) => {
+        if (!kj) return;
+        for (const type of typelist) {scores[type] += kj.atkmovetypeoffsmth[type] ;};
+        
+    }
+
+)
+    const blind = typelist.filter(type => scores[type] === 0);
+    return blind;
 }
