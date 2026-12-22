@@ -160,6 +160,7 @@ svtm.addEventListener("click", async () => {
 
 
     const weaktypes = tmwkpupd();
+    console.log(weaktypes)
     const wknstmpl = document.getElementById("wknsdispl");
                 const wknsclone = wknstmpl.content.cloneNode(true);
                 const stypecont = wknsclone.querySelector("#stypecont");
@@ -176,7 +177,18 @@ svtm.addEventListener("click", async () => {
 
     const smthsmth = thingthing();
     console.log(smthsmth)
-
+    
+    const offtmpl = document.getElementById("offdispl");
+    const offclone = offtmpl.content.cloneNode(true);
+    const offcont = offclone.querySelector("#imgcont");
+    smthsmth.forEach ((name, entry) => {
+        const imbdg = document.createElement("img");
+        imbdg.className = "IMh";
+        imbdg.src= typeIcons[name];
+        offcont.appendChild(imbdg)
+    })
+    const tmoffweak = document.getElementById("tmoffweak")
+    tmoffweak.replaceChildren(offclone)
 
 
 })

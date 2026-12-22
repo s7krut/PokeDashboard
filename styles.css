@@ -184,8 +184,21 @@
     border-radius: 12px;
     display: flex;
     background-color: antiquewhite;
+    padding-left: 6px;
+    margin-top:10px;
+    margin-bottom: 10px;
+
 }
 
+#tmoffweak {
+    border: 4px solid black;
+    border-radius: 12px;
+    display: flex;
+    background-color: antiquewhite;
+    padding-left: 6px;
+    margin-top:10px;
+    margin-bottom: 10px;
+}
 
 #topbar {
     border: none;
