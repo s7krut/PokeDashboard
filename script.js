@@ -161,9 +161,9 @@ svtm.addEventListener("click", async () => {
 
     const weaktypes = tmwkpupd();
     console.log(weaktypes)
-    const wknstmpl = document.getElementById("wknsdispl");
+    const wknstmpl = document.querySelector(".wknsdispl");
                 const wknsclone = wknstmpl.content.cloneNode(true);
-                const stypecont = wknsclone.querySelector("#stypecont");
+                const stypecont = wknsclone.querySelector(".stypecont");
                 weaktypes.forEach ((name, index) => {
                     if (index < 4) {
                         const BDG = document.createElement("img")
@@ -172,22 +172,22 @@ svtm.addEventListener("click", async () => {
                         stypecont.appendChild(BDG)
                     }
                 })
-                const tmweak = document.getElementById("tmweak")
+                const tmweak = document.querySelector(".tmweak")
                 tmweak.replaceChildren(wknsclone)
 
     const smthsmth = thingthing();
     console.log(smthsmth)
     
-    const offtmpl = document.getElementById("offdispl");
+    const offtmpl = document.querySelector(".offdispl");
     const offclone = offtmpl.content.cloneNode(true);
-    const offcont = offclone.querySelector("#imgcont");
+    const offcont = offclone.querySelector(".imgcont");
     smthsmth.forEach ((name, entry) => {
         const imbdg = document.createElement("img");
         imbdg.className = "IMh";
         imbdg.src= typeIcons[name];
         offcont.appendChild(imbdg)
     })
-    const tmoffweak = document.getElementById("tmoffweak")
+    const tmoffweak = document.querySelector(".tmoffweak")
     tmoffweak.replaceChildren(offclone)
 
 
@@ -271,3 +271,93 @@ function thingthing() {
     const blind = typelist.filter(type => scores[type] === 0);
     return blind;
 }
+
+
+const scsearch = document.getElementById("srchpkm")
+
+scsearch.addEventListener ("click", async () => {
+    const inpuit = document.getElementById("oppsofpkm")
+    const pkinpuit = inpuit.value.trim().toLowerCase();
+    const url = `https://pokeapi.co/api/v2/pokemon/${pkinpuit}`;
+    const pkresponse = await fetch(url)
+        if (!pkresponse.ok) {
+        alert("pokemon not found bluddeh! Check spelling and stuff");
+        return;
+    }
+    const bludata = await pkresponse.json()
+    const Thetypes = bludata.types.map(slot => slot.type);
+    console.log(bludata)
+    const typenameopps = Thetypes.map(type => type.name)
+    
+    console.log(bludata.name)
+
+    const moredata = await Promise.all(
+    Thetypes.map(async (type) => {
+        const sresp = await fetch (type.url);
+        const utopeidata = await sresp.json();
+        return utopeidata;
+    }));
+    const wegetback = updtmwaknss(moredata)
+    console.log(wegetback)
+    
+    const lowdmg = Object.keys(wegetback).filter(thing => wegetback[thing] === 0);
+    const meddmg = Object.keys(wegetback).filter(thing => wegetback[thing] === 1);
+    const higdmg = Object.keys(wegetback).filter(thing => wegetback[thing] === 2);
+    const masdmg = Object.keys(wegetback).filter(thing => wegetback[thing] === 4);
+
+    const crdtmpl = document.querySelector(".maincrd")
+
+    const rollclone = crdtmpl.content.cloneNode(true);
+
+    const clolowroll = rollclone.querySelector(".lwroll")
+    const clomedroll = rollclone.querySelector(".medroll")
+    const clohigroll = rollclone.querySelector(".higroll")
+    const clomasroll = rollclone.querySelector(".masroll")
+
+    console.log(lowdmg)
+
+    lowdmg.forEach ((name, index) => {  
+        const ico1 = document.createElement("img")
+        ico1.className = "lwdmg";
+        ico1.src = typeIcons[name];
+        clolowroll.appendChild(ico1)
+        })
+
+
+
+//    meddmg.forEach ((name, index) => {  
+  //  const ico2 = document.createElement("img")
+    //ico2.className = "medmg";
+    //ico2.src = typeIcons[name];
+    //clomedroll.appendChild(ico2)
+    //})
+
+    higdmg.forEach ((name, index) => {  
+    const ico3 = document.createElement("img")
+    ico3.className = "himg";
+    ico3.src = typeIcons[name];
+    clohigroll.appendChild(ico3)
+    })
+
+    masdmg.forEach ((name, index) => {  
+    const ico4 = document.createElement("img")
+    ico4.className = "mamg";
+    ico4.src = typeIcons[name];
+    clomasroll.appendChild(ico4)
+    })
+
+    const oopsicoimg = rollclone.querySelector(".oopsicoimg")
+    typenameopps.forEach(bling => {
+    const oopsico = document.createElement("img");
+    oopsico.className = "imagbruh";
+    oopsico.src = typeIcons[bling];
+    oopsicoimg.appendChild(oopsico);
+    })
+
+
+
+    rollclone.querySelector(".spritekj").src = bludata.sprites.front_default;
+    rollclone.querySelector(".bluddehnameh").textContent = bludata.name.toUpperCase()
+    const pkmwknsss = document.querySelector("#Mpkmopposecrd")
+    pkmwknsss.replaceChildren(rollclone)
+})
