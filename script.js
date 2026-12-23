@@ -275,6 +275,11 @@ function thingthing() {
 
 const scsearch = document.getElementById("srchpkm")
 
+let RSHli = [];
+let Mindex = null;
+
+
+
 scsearch.addEventListener ("click", async () => {
     const inpuit = document.getElementById("oppsofpkm")
     const pkinpuit = inpuit.value.trim().toLowerCase();
@@ -285,6 +290,8 @@ scsearch.addEventListener ("click", async () => {
         return;
     }
     const bludata = await pkresponse.json()
+    
+    
     const Thetypes = bludata.types.map(slot => slot.type);
     console.log(bludata)
     const typenameopps = Thetypes.map(type => type.name)
@@ -314,8 +321,6 @@ scsearch.addEventListener ("click", async () => {
     const clohigroll = rollclone.querySelector(".higroll")
     const clomasroll = rollclone.querySelector(".masroll")
 
-    console.log(lowdmg)
-
     lowdmg.forEach ((name, index) => {  
         const ico1 = document.createElement("img")
         ico1.className = "lwdmg";
@@ -323,27 +328,18 @@ scsearch.addEventListener ("click", async () => {
         clolowroll.appendChild(ico1)
         })
 
-
-
-//    meddmg.forEach ((name, index) => {  
-  //  const ico2 = document.createElement("img")
-    //ico2.className = "medmg";
-    //ico2.src = typeIcons[name];
-    //clomedroll.appendChild(ico2)
-    //})
-
     higdmg.forEach ((name, index) => {  
-    const ico3 = document.createElement("img")
-    ico3.className = "himg";
-    ico3.src = typeIcons[name];
-    clohigroll.appendChild(ico3)
+        const ico3 = document.createElement("img")
+        ico3.className = "himg";
+        ico3.src = typeIcons[name];
+        clohigroll.appendChild(ico3)
     })
 
     masdmg.forEach ((name, index) => {  
-    const ico4 = document.createElement("img")
-    ico4.className = "mamg";
-    ico4.src = typeIcons[name];
-    clomasroll.appendChild(ico4)
+        const ico4 = document.createElement("img")
+        ico4.className = "mamg";
+        ico4.src = typeIcons[name];
+        clomasroll.appendChild(ico4)
     })
 
     const oopsicoimg = rollclone.querySelector(".oopsicoimg")
@@ -360,4 +356,20 @@ scsearch.addEventListener ("click", async () => {
     rollclone.querySelector(".bluddehnameh").textContent = bludata.name.toUpperCase()
     const pkmwknsss = document.querySelector("#Mpkmopposecrd")
     pkmwknsss.replaceChildren(rollclone)
+
+
+    RSHli.unshift(bludata)
+    console.log(RSHli)
+
+
+
+    const srchdiv = document.getElementById("rcntlysrchli")
+    srchdiv.replaceChildren();
+    RSHli.forEach((value, number) => {
+        const blinge = document.createElement("img");
+        blinge.className = "blingepic";
+        blinge.src = value.sprites.front_default;
+        srchdiv.appendChild(blinge)
+    })
+
 })

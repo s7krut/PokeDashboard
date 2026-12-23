@@ -324,3 +324,8 @@
 .bluddehnameh {
     font-size: clamp(0.7rem, 2.8vw, 0.95rem);
 }
+
+#rcntlysrchli {
+    display: flex;
+    overflow-x: auto;
+}
