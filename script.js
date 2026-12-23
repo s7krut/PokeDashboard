@@ -7,24 +7,24 @@ const tpkmodal = document.getElementById('Tpoke-modal');
 const svtm = document.getElementById("savetm");
 
 const typeIcons = {
-    normal:"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/champions/small/1.png" ,
-    fighting:"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/champions/small/2.png" ,
-    flying:"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/champions/small/3.png" ,
-    poison:"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/champions/small/4.png" ,
-    ground:"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/champions/small/5.png" ,
-    rock:"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/champions/small/6.png" ,
-    bug:"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/champions/small/7.png" ,
-    ghost:"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/champions/small/8.png" ,
-    steel:"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/champions/small/9.png" ,
-    fire:"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/champions/small/10.png" ,
-    water:"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/champions/small/11.png" ,
-    grass:"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/champions/small/12.png" ,
-    electric:"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/champions/small/13.png" ,
-    psychic:"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/champions/small/14.png" ,
-    ice:"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/champions/small/15.png" ,
-    dragon:"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/champions/small/16.png" ,
-    dark:"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/champions/small/17.png" ,
-    fairy:"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/champions/small/18.png" ,
+    normal:"https://raw.githubusercontent.com/pokeAPI/sprites/master/sprites/types/generation-ix/champions/small/1.png" ,
+    fighting:"https://raw.githubusercontent.com/pokeAPI/sprites/master/sprites/types/generation-ix/champions/small/2.png" ,
+    flying:"https://raw.githubusercontent.com/pokeAPI/sprites/master/sprites/types/generation-ix/champions/small/3.png" ,
+    poison:"https://raw.githubusercontent.com/pokeAPI/sprites/master/sprites/types/generation-ix/champions/small/4.png" ,
+    ground:"https://raw.githubusercontent.com/pokeAPI/sprites/master/sprites/types/generation-ix/champions/small/5.png" ,
+    rock:"https://raw.githubusercontent.com/pokeAPI/sprites/master/sprites/types/generation-ix/champions/small/6.png" ,
+    bug:"https://raw.githubusercontent.com/pokeAPI/sprites/master/sprites/types/generation-ix/champions/small/7.png" ,
+    ghost:"https://raw.githubusercontent.com/pokeAPI/sprites/master/sprites/types/generation-ix/champions/small/8.png" ,
+    steel:"https://raw.githubusercontent.com/pokeAPI/sprites/master/sprites/types/generation-ix/champions/small/9.png" ,
+    fire:"https://raw.githubusercontent.com/pokeAPI/sprites/master/sprites/types/generation-ix/champions/small/10.png" ,
+    water:"https://raw.githubusercontent.com/pokeAPI/sprites/master/sprites/types/generation-ix/champions/small/11.png" ,
+    grass:"https://raw.githubusercontent.com/pokeAPI/sprites/master/sprites/types/generation-ix/champions/small/12.png" ,
+    electric:"https://raw.githubusercontent.com/pokeAPI/sprites/master/sprites/types/generation-ix/champions/small/13.png" ,
+    psychic:"https://raw.githubusercontent.com/pokeAPI/sprites/master/sprites/types/generation-ix/champions/small/14.png" ,
+    ice:"https://raw.githubusercontent.com/pokeAPI/sprites/master/sprites/types/generation-ix/champions/small/15.png" ,
+    dragon:"https://raw.githubusercontent.com/pokeAPI/sprites/master/sprites/types/generation-ix/champions/small/16.png" ,
+    dark:"https://raw.githubusercontent.com/pokeAPI/sprites/master/sprites/types/generation-ix/champions/small/17.png" ,
+    fairy:"https://raw.githubusercontent.com/pokeAPI/sprites/master/sprites/types/generation-ix/champions/small/18.png" ,
 };
 
 let activeIndex = null;
@@ -144,7 +144,7 @@ svtm.addEventListener("click", async () => {
         const typeId = typeUrl.split('/').filter(Boolean).pop();
         const iconElement = clone.querySelector(`.cttp${index +1}`)
         if (iconElement) {
-            iconElement.src = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/champions/small/${typeId}.png`
+            iconElement.src = `https://raw.githubusercontent.com/pokeAPI/sprites/master/sprites/types/generation-ix/champions/small/${typeId}.png`
         }
        })
     
@@ -304,20 +304,44 @@ scsearch.addEventListener ("click", async () => {
         const utopeidata = await sresp.json();
         return utopeidata;
     }));
-    const wegetback = updtmwaknss(moredata)
-    console.log(wegetback)
+    const mults = updtmwaknss(moredata)
+ 
+    thyliveapple (bludata, typenameopps, mults)
+
+
+    RSHli.unshift({ poke:bludata, types:typenameopps, mults:mults})
+    console.log(RSHli)
+
+
+
+    const srchdiv = document.getElementById("rcntlysrchli")
+    srchdiv.replaceChildren();
+    RSHli.forEach((value, number) => {
+        const blinge = document.createElement("img");
+        blinge.className = "blingepic";
+        blinge.src = value.poke.sprites.front_default;
+        blinge.addEventListener("click", () => {
+            thyliveapple(value.poke, value.types, value.mults)
+        })
+        srchdiv.appendChild(blinge)
+    })
+
+})
+
+
+function thyliveapple(poke, types, mults) {
+    console.log(mults)
     
-    const lowdmg = Object.keys(wegetback).filter(thing => wegetback[thing] === 0);
-    const meddmg = Object.keys(wegetback).filter(thing => wegetback[thing] === 1);
-    const higdmg = Object.keys(wegetback).filter(thing => wegetback[thing] === 2);
-    const masdmg = Object.keys(wegetback).filter(thing => wegetback[thing] === 4);
+    const lowdmg = Object.keys(mults).filter(thing => mults[thing] === 0);
+    const higdmg = Object.keys(mults).filter(thing => mults[thing] === 2);
+    const masdmg = Object.keys(mults).filter(thing => mults[thing] === 4);
 
     const crdtmpl = document.querySelector(".maincrd")
 
     const rollclone = crdtmpl.content.cloneNode(true);
 
     const clolowroll = rollclone.querySelector(".lwroll")
-    const clomedroll = rollclone.querySelector(".medroll")
+
     const clohigroll = rollclone.querySelector(".higroll")
     const clomasroll = rollclone.querySelector(".masroll")
 
@@ -343,7 +367,7 @@ scsearch.addEventListener ("click", async () => {
     })
 
     const oopsicoimg = rollclone.querySelector(".oopsicoimg")
-    typenameopps.forEach(bling => {
+    types.forEach(bling => {
     const oopsico = document.createElement("img");
     oopsico.className = "imagbruh";
     oopsico.src = typeIcons[bling];
@@ -352,24 +376,9 @@ scsearch.addEventListener ("click", async () => {
 
 
 
-    rollclone.querySelector(".spritekj").src = bludata.sprites.front_default;
-    rollclone.querySelector(".bluddehnameh").textContent = bludata.name.toUpperCase()
+    rollclone.querySelector(".spritekj").src = poke.sprites.front_default;
+    rollclone.querySelector(".bluddehnameh").textContent = poke.name.toUpperCase()
+
     const pkmwknsss = document.querySelector("#Mpkmopposecrd")
     pkmwknsss.replaceChildren(rollclone)
-
-
-    RSHli.unshift(bludata)
-    console.log(RSHli)
-
-
-
-    const srchdiv = document.getElementById("rcntlysrchli")
-    srchdiv.replaceChildren();
-    RSHli.forEach((value, number) => {
-        const blinge = document.createElement("img");
-        blinge.className = "blingepic";
-        blinge.src = value.sprites.front_default;
-        srchdiv.appendChild(blinge)
-    })
-
-})
+}
