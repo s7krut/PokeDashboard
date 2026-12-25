@@ -18,6 +18,11 @@
     height: 60px;
 }
 
+.card:hover {
+    cursor: pointer;
+    transform: scale(1.04);
+}
+
 .card {
     border: 4px solid black;
     aspect-ratio: 3 / 1;
@@ -30,6 +35,7 @@
     align-items: center;
     padding: 10px;
     overflow: hidden;
+    transition: transform 0.15s ease;
 }
 
 .spritekj {
@@ -206,15 +212,44 @@
 
 #poke-modal {
     border-radius: 12px;
+    transform: scale(0.92);
+    transition: opacity 0.2s ease, transform 0.2s ease, overlay 0.2s allow-discrete, display 0.2s allow-discrete;
+}
+
+#poke-modal[open] {
+    opacity: 1;
+    transform: scale(1);
+}
+
+@starting-style {
+    #poke-modal[open] {
+        opacity: 0;
+        transform: scale(0.92);
+    }
 }
 
 #Tpoke-modal {
-    backdrop-filter: blur(4px);
+    backdrop-filter: blur();
     background-color: #2b2b30;
     width: 75vw;
     border-radius: 12px;
     padding: 8px;
+    transform: scale(0.92);
+    transition: opacity 0.2s ease, transform 0.2s ease, overlay 0.2s allow-discrete, display 0.2s allow-discrete;
 }
+
+#Tpoke-modal[open] {
+    opacity: 1;
+    transform: scale(1);
+}
+
+@starting-style {
+    #Tpoke-modal[open] {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+}
+
 
 #BPH {
     display: flex;
@@ -224,15 +259,38 @@
     background-color: #2b2b30;
 }
 
+#opengate {
+    display:flex;
+    gap: 4px;
+}
 
+#enclose {
+    display: flex;
+    gap: 4px;
+}
+
+#clear {
+    flex: 1;
+}
 
 #savetm {
     flex: 1;
+    transition: transform 0.15s ease;
+}
+
+#savetm:hover {
+    transform: scale(1.04);
+    cursor: pointer;
 }
 
 #mi-close {
     justify-self: start;
+    transition: transform 0.15s ease;
+}
 
+#mi-close:hover {
+    transform: scale(1.04);
+    cursor: pointer;
 }
 
 .team-type {
@@ -263,7 +321,17 @@
     padding-right: 6px;
     margin-top:10px;
     margin-bottom: 10px;
+    box-sizing: border-box;
+    width: 100%;
+    max-height: 500px;
+    opacity: 1;
+    overflow: hidden;
+    transition: max-height 0.3s ease, opacity 0.25s ease;
+}
 
+.tmweak.issmol{
+   max-height: 0;
+   opacity: 0;
 }
 
 .tmoffweak {
@@ -295,13 +363,16 @@
     border: none;
     padding: 0;
     cursor: pointer;
-    transition: rotate 0.25s ease;
+    transition: rotate 0.25s ease, transform 0.15s ease;
+
 }
 
-.tmweak {
-    box-sizing: border-box;
-    width: 100%;
+.dropdown:hover {
+    cursor: pointer;
+    transform: scale(1.14);
 }
+
+
 
 #TeamWeaknessesid {
     gap: 12px;
@@ -315,13 +386,30 @@
     display: flex;
     flex-direction: column;
     background-color: antiquewhite;
-    padding-left: 6px;
-    padding-right: 6px;
+    padding: 6px;
     margin-top:10px;
     margin-bottom: 10px;
     gap: 8px;
 }
 
+.wrap {
+    display: flex;
+    flex-direction: column ;
+    align-items: center;
+    flex-shrink: 0;
+    border: 2px solid black;
+    border-radius: 12px;
+    padding: 4px;
+    background-color: darkred;
+    gap: 3px;
+    width: 75px;
+    transition: transform 0.15s ease;
+}
+
+.wrap:hover {
+    cursor: pointer;
+    transform: scale(1.04);
+}
 
 .bradar {
     display: flex;
@@ -331,7 +419,7 @@
     padding-left: 6px;
     padding-right: 6px;
     align-items: center;
-    min-height: 13.5vh;
+
 }
 
 .ahh {
@@ -346,6 +434,51 @@
     align-items: flex-start;
     height: 85px;
     gap: 5px;
+}
+
+#titlsrch {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0;
+}
+
+#oppsofpkm {
+    flex: 1;
+    min-width: 0;
+    border: 2px solid black;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+#clrli {
+    flex: 0.3;
+    border: 2px solid black;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.15s ease;
+}
+
+#clrli:hover {
+    cursor: pointer;
+    transform: scale(1.04);
+}
+
+#srchpkm {
+    flex: 1;
+    border: 2px solid black;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.15s ease;
+}
+
+#srchpkm:hover {
+    cursor: pointer;
+    transform: scale(1.04);
 }
 
 .pkmwknsss {
@@ -438,9 +571,30 @@
 #rcntlysrchli {
     display: flex;
     overflow-x: auto;
+    gap: 4px;
+    padding: 3px;
 }
 
+.blingepic {
+    height: 64px;
+    width: 64px;
+    background-color: lightblue;
+    border: 2px solid black;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
 
+.blud {
+    font-size: clamp(0.7rem, 2.8vw, 0.95rem);
+    background-color: lightblue;
+    border: 2px solid black;
+    border-radius: 12px;
+    box-sizing: border-box;
+    padding: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
 
 .stypecont {
     display:flex;
@@ -469,6 +623,10 @@
 .realbox {
     display: flex;
     flex-wrap: wrap;
+    max-height: 500px;
+    overflow: hidden;
+    opacity: 1;
+    transition: max-height 0.3s ease, opacity 0.25s ease;
 }
 
 .TeamWeaknessesid {
@@ -483,6 +641,12 @@
     border: 1px solid black;
     margin: 3px;
     align-items: center;
+    transition: transform 0.05s ease;
+}
+
+.styling:hover {
+    cursor: pointer;
+    transform: scale(1.14);
 }
 
 .cartridge {
@@ -504,3 +668,8 @@
 
 
 .ishidden { display: none}
+
+.issmol{
+    max-height: 0;
+    opacity: 0;
+}

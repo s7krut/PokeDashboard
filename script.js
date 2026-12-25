@@ -97,6 +97,12 @@ Search.addEventListener("click", async () => {
     pokemonData(tmpkdata.name, Typenames);
 });
 
+pkinput.addEventListener("keydown", (event) => {
+    if (event.key ==="Enter") {
+        Search.click()
+    }
+})
+
 svtm.addEventListener("click", async () => {
     if (!tmpkdata) return;
     const userinputs = [
@@ -271,9 +277,10 @@ let RSHli = [];
 let Mindex = null;
 
 
+const inpuit = document.getElementById("oppsofpkm")
 
 scsearch.addEventListener ("click", async () => {
-    const inpuit = document.getElementById("oppsofpkm")
+    
     const pkinpuit = inpuit.value.trim().toLowerCase();
     const url = `https://pokeapi.co/api/v2/pokemon/${pkinpuit}`;
     const pkresponse = await fetch(url)
@@ -300,8 +307,10 @@ scsearch.addEventListener ("click", async () => {
  
     thyliveapple (bludata, typenameopps, mults)
 
-
-    RSHli.unshift({ poke:bludata, types:typenameopps, mults:mults})
+    RSHli = RSHli.filter((entry) => entry.poke.name !== bludata.name); 
+    RSHli.unshift({ poke:bludata, types:typenameopps, mults:mults});
+    
+    
     console.log(RSHli)
 
 
@@ -309,17 +318,34 @@ scsearch.addEventListener ("click", async () => {
     const srchdiv = document.getElementById("rcntlysrchli")
     srchdiv.replaceChildren();
     RSHli.forEach((value, number) => {
+        const wrap = document.createElement("div")
+        wrap.className = "wrap";
+        const blud = document.createElement("span")
+        blud.className = "blud"
+        blud.textContent = value.poke.name.toUpperCase();
         const blinge = document.createElement("img");
         blinge.className = "blingepic";
         blinge.src = value.poke.sprites.front_default;
-        blinge.addEventListener("click", () => {
+        wrap.appendChild(blud)
+        wrap.appendChild(blinge)
+        wrap.addEventListener("click", () => {
             thyliveapple(value.poke, value.types, value.mults)
         })
-        srchdiv.appendChild(blinge)
+        srchdiv.appendChild(wrap)
     })
 
-})
 
+    const clr = document.getElementById("clrli")
+    clr.addEventListener("click", () => {
+        srchdiv.replaceChildren("");
+        RSHli = [];
+    })
+})
+inpuit.addEventListener("keydown", (event) => {
+    if (event.key ==="Enter") {
+        scsearch.click()
+    }
+})
 
 function thyliveapple(poke, types, mults) {
     console.log(mults)
@@ -422,7 +448,7 @@ function rx99 (breh) {
     const dropdownbtn = wknsclone.querySelector(".dropdown")
     dropdownbtn.addEventListener ("click", () => {
         stypecont.classList.toggle("ishidden")
-        Rbox.classList.toggle("ishidden")
+        Rbox.classList.toggle("issmol")
         dropdownbtn.classList.toggle("open")
     })
     
@@ -449,7 +475,7 @@ function rx99 (breh) {
     const Sdropdown = offclone.querySelector(".dropdown")
     Sdropdown.addEventListener ("click", () => {
         offcont.classList.toggle("ishidden")
-        Sbox.classList.toggle("ishidden")
+        Sbox.classList.toggle("issmol")
         Sdropdown.classList.toggle("open")
     })
     

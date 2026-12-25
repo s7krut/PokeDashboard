@@ -46,10 +46,14 @@
 </main>
 <dialog id="poke-modal">
     <h2>Add/Edit PKMs</h2>
-    <input type="text" id="poke-input" placeholder="add your PKMs">
-    <button id="poke-search">Search</button>
-    <button class="close-btn">X</button>
-    <button id="clear">clearpkm</button>
+    <div id="opengate">
+        <input type="text" id="poke-input" placeholder="add your PKMs" enterkeyhint="search">
+        <button id="poke-search">Search</button>
+    </div>
+    <div id="enclose">
+        <button id="clear">clearpkm</button>
+        <button class="close-btn">close</button>
+    </div>
 </dialog>
 
 <dialog id="Tpoke-modal">
@@ -89,7 +93,7 @@
         </svg> 
         </button>
     </div>
-    <div class="realbox ishidden">
+    <div class="realbox issmol">
 
     </div>
 </template>
@@ -110,15 +114,16 @@
         </svg> 
         </button>
     </div>
-    <div class="realbox ishidden">
+    <div class="realbox issmol">
 
     </div>
 </template>
 
 <div class="opponentlkp">
     <div id="titlsrch">
-        <input type="text" id="oppsofpkm" placeholder="search opposing pokemon">
-        <button id="srchpkm">search</button>    
+        <input type="text" id="oppsofpkm" placeholder="search opposing pokemon" enterkeyhint="search">
+        <button id="srchpkm">Search</button>    
+        <button id="clrli">Clear</button>
     </div>
     <div id="Mpkmopposecrd">
 
