@@ -164,16 +164,27 @@ svtm.addEventListener("click", async () => {
     const wknstmpl = document.querySelector(".wknsdispl");
                 const wknsclone = wknstmpl.content.cloneNode(true);
                 const stypecont = wknsclone.querySelector(".stypecont");
+                const Rbox = wknsclone.querySelector(".realbox")
                 weaktypes.forEach ((name, index) => {
-                    if (index < 4) {
+                    if (index < 3) {
                         const BDG = document.createElement("img")
                         BDG.className = "BDGh";
                         BDG.src = typeIcons[name];
                         stypecont.appendChild(BDG)
                     }
+                    Rbox.appendChild(icotype(name))
                 })
-                const tmweak = document.querySelector(".tmweak")
-                tmweak.replaceChildren(wknsclone)
+                
+    
+    const dropdownbtn = wknsclone.querySelector(".dropdown")
+    dropdownbtn.addEventListener ("click", () => {
+        stypecont.classList.toggle("ishidden")
+        Rbox.classList.toggle("ishidden")
+        dropdownbtn.classList.toggle("open")
+    })
+    
+    const tmweak = document.querySelector(".tmweak")
+    tmweak.replaceChildren(wknsclone)
 
     const smthsmth = thingthing();
     console.log(smthsmth)
@@ -181,12 +192,24 @@ svtm.addEventListener("click", async () => {
     const offtmpl = document.querySelector(".offdispl");
     const offclone = offtmpl.content.cloneNode(true);
     const offcont = offclone.querySelector(".imgcont");
+    const Sbox = offclone.querySelector(".realbox")
     smthsmth.forEach ((name, entry) => {
-        const imbdg = document.createElement("img");
-        imbdg.className = "IMh";
-        imbdg.src= typeIcons[name];
-        offcont.appendChild(imbdg)
+        if (entry < 3) {
+            const imbdg = document.createElement("img");
+            imbdg.className = "IMh";
+            imbdg.src= typeIcons[name];
+            offcont.appendChild(imbdg) 
+        }
+        Sbox.appendChild(icotype(name))
     })
+    
+    const Sdropdown = offclone.querySelector(".dropdown")
+    Sdropdown.addEventListener ("click", () => {
+        offcont.classList.toggle("ishidden")
+        Sbox.classList.toggle("ishidden")
+        Sdropdown.classList.toggle("open")
+    })
+    
     const tmoffweak = document.querySelector(".tmoffweak")
     tmoffweak.replaceChildren(offclone)
 
@@ -382,3 +405,17 @@ function thyliveapple(poke, types, mults) {
     const pkmwknsss = document.querySelector("#Mpkmopposecrd")
     pkmwknsss.replaceChildren(rollclone)
 }
+
+function icotype(name) {
+    const wrapper = document.createElement("div");
+    wrapper.className = "styling";
+    const img = document.createElement("img");
+    img.className = "cartridge";
+    img.src = typeIcons[name]
+    const text = document.createElement("span");
+    text.className ="bigboi"
+    text.textContent = name.toUpperCase();
+    wrapper.append(img, text);
+    return wrapper;
+}
+
