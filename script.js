@@ -35,6 +35,9 @@ cards.forEach((card, index) => {
     card.addEventListener('click', () => {
         activeIndex = index; 
         pkmodal.showModal(); 
+        document.querySelectorAll("input").forEach ((input) => {
+        input.value = "";
+    })
     });
 });
 
@@ -67,11 +70,6 @@ const pokemonData = (pname, types) => {
     tpkmodal.querySelector("#pk-name").textContent = pname.toUpperCase();
     const prvwsprite = document.getElementById("pk-sprite");
     prvwsprite.src = tmpkdata.sprites.front_default;
-    tpkmodal.querySelector("#pk-type").textContent = types;
-//    types.map(slot => )
-// working on replacing with images as image urls for types were added in the beginning now
-    
-//    tpkmodal.querySelector("#pk-typeim").src = 
 }
 
 Search.addEventListener("click", async () => {
@@ -85,6 +83,15 @@ Search.addEventListener("click", async () => {
     tmpkdata = await pkresponse.json();
     ATypes = tmpkdata.types.map(slot => slot.type);
     const Typenames = ATypes.map(slot => slot.name)
+    const typediv = document.getElementById("blingnaruto")
+    typediv.replaceChildren("")
+    Typenames.forEach((type) => {
+        const bigbluddehicon = document.createElement("img")
+        bigbluddehicon.className = "brudaricon"
+        bigbluddehicon.src = typeIcons[type]
+        typediv.appendChild(bigbluddehicon)
+    })
+    console.log(Typenames)
     pkmodal.close();
     tpkmodal.showModal();
     pokemonData(tmpkdata.name, Typenames);
@@ -321,14 +328,26 @@ function thyliveapple(poke, types, mults) {
     const higdmg = Object.keys(mults).filter(thing => mults[thing] === 2);
     const masdmg = Object.keys(mults).filter(thing => mults[thing] === 4);
 
+
+
     const crdtmpl = document.querySelector(".maincrd")
-
     const rollclone = crdtmpl.content.cloneNode(true);
-
+    const altalt = rollclone.querySelector(".altalt")
     const clolowroll = rollclone.querySelector(".lwroll")
-
     const clohigroll = rollclone.querySelector(".higroll")
     const clomasroll = rollclone.querySelector(".masroll")
+
+    if (lowdmg.length === 0) {
+        clolowroll.classList.add("ishidden")
+    }
+
+    if (higdmg.length === 0) {
+        altalt.classList.add("ishidden")
+    }
+
+    if (masdmg.length === 0) {
+        clomasroll.classList.add("ishidden")
+    }
 
     lowdmg.forEach ((name, index) => {  
         const ico1 = document.createElement("img")
