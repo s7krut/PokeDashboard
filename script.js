@@ -7,6 +7,8 @@ const tpkmodal = document.getElementById('Tpoke-modal');
 const svtm = document.getElementById("savetm");
 const clear = document.getElementById("clear")
 
+
+
 const typeIcons = {
     normal:"https://raw.githubusercontent.com/pokeAPI/sprites/master/sprites/types/generation-ix/champions/small/1.png" ,
     fighting:"https://raw.githubusercontent.com/pokeAPI/sprites/master/sprites/types/generation-ix/champions/small/2.png" ,
@@ -31,6 +33,11 @@ const typeIcons = {
 let activeIndex = null;
 let UTeam = [null, null, null, null, null, null]
 
+const BIGdata = localStorage.getItem("MUTeam")
+if (BIGdata) {
+    UTeam = JSON.parse(BIGdata)
+}
+
 cards.forEach((card, index) => {
     card.addEventListener('click', () => {
         activeIndex = index; 
@@ -46,6 +53,7 @@ cards.forEach((card, index) => {
 clear.addEventListener("click", () => {
     const targetCard = cards[activeIndex];
     UTeam[activeIndex] = null;
+    localStorage.setItem("MUTeam", JSON.stringify(UTeam));
     rx99 ();
     console.log(UTeam);
     const plus = document.getElementById("pluss")
@@ -162,7 +170,7 @@ svtm.addEventListener("click", async () => {
     };
         
     console.log(UTeam)
-
+    localStorage.setItem("MUTeam", JSON.stringify(UTeam))
     const targetCard = cards[activeIndex];
     const template = document.getElementById("pkm-tmpl")
     const clone = template.content.cloneNode(true);
