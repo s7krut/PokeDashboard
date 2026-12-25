@@ -5,6 +5,7 @@ const Search = document.getElementById("poke-search");
 const pkinput = document.getElementById("poke-input");
 const tpkmodal = document.getElementById('Tpoke-modal');
 const svtm = document.getElementById("savetm");
+const clear = document.getElementById("clear")
 
 const typeIcons = {
     normal:"https://raw.githubusercontent.com/pokeAPI/sprites/master/sprites/types/generation-ix/champions/small/1.png" ,
@@ -36,6 +37,21 @@ cards.forEach((card, index) => {
         pkmodal.showModal(); 
     });
 });
+
+
+
+clear.addEventListener("click", () => {
+    const targetCard = cards[activeIndex];
+    UTeam[activeIndex] = null;
+    rx99 ();
+    console.log(UTeam);
+    const plus = document.getElementById("pluss")
+    const cloneplus = plus.content.cloneNode(true)
+    targetCard.replaceChildren(cloneplus);
+    pkmodal.close();
+})
+
+    console.log(UTeam)
 
 closeBtn.forEach((btn) => {
     btn.addEventListener ('click', () => {
@@ -158,62 +174,8 @@ svtm.addEventListener("click", async () => {
     targetCard.innerHTML = "";
     targetCard.appendChild(clone);
 
-
-    const weaktypes = tmwkpupd();
-    console.log(weaktypes)
-    const wknstmpl = document.querySelector(".wknsdispl");
-                const wknsclone = wknstmpl.content.cloneNode(true);
-                const stypecont = wknsclone.querySelector(".stypecont");
-                const Rbox = wknsclone.querySelector(".realbox")
-                weaktypes.forEach ((name, index) => {
-                    if (index < 3) {
-                        const BDG = document.createElement("img")
-                        BDG.className = "BDGh";
-                        BDG.src = typeIcons[name];
-                        stypecont.appendChild(BDG)
-                    }
-                    Rbox.appendChild(icotype(name))
-                })
-                
-    
-    const dropdownbtn = wknsclone.querySelector(".dropdown")
-    dropdownbtn.addEventListener ("click", () => {
-        stypecont.classList.toggle("ishidden")
-        Rbox.classList.toggle("ishidden")
-        dropdownbtn.classList.toggle("open")
-    })
-    
-    const tmweak = document.querySelector(".tmweak")
-    tmweak.replaceChildren(wknsclone)
-
-    const smthsmth = thingthing();
-    console.log(smthsmth)
-    
-    const offtmpl = document.querySelector(".offdispl");
-    const offclone = offtmpl.content.cloneNode(true);
-    const offcont = offclone.querySelector(".imgcont");
-    const Sbox = offclone.querySelector(".realbox")
-    smthsmth.forEach ((name, entry) => {
-        if (entry < 3) {
-            const imbdg = document.createElement("img");
-            imbdg.className = "IMh";
-            imbdg.src= typeIcons[name];
-            offcont.appendChild(imbdg) 
-        }
-        Sbox.appendChild(icotype(name))
-    })
-    
-    const Sdropdown = offclone.querySelector(".dropdown")
-    Sdropdown.addEventListener ("click", () => {
-        offcont.classList.toggle("ishidden")
-        Sbox.classList.toggle("ishidden")
-        Sdropdown.classList.toggle("open")
-    })
-    
-    const tmoffweak = document.querySelector(".tmoffweak")
-    tmoffweak.replaceChildren(offclone)
-
-
+    rx99 ()
+    tpkmodal.close()
 })
 
 function updtmwaknss(typedata) { 
@@ -419,3 +381,59 @@ function icotype(name) {
     return wrapper;
 }
 
+
+function rx99 (breh) {
+    const weaktypes = tmwkpupd();
+    console.log(weaktypes)
+    const wknstmpl = document.querySelector(".wknsdispl");
+                const wknsclone = wknstmpl.content.cloneNode(true);
+                const stypecont = wknsclone.querySelector(".stypecont");
+                const Rbox = wknsclone.querySelector(".realbox")
+                weaktypes.forEach ((name, index) => {
+                    if (index < 3) {
+                        const BDG = document.createElement("img")
+                        BDG.className = "BDGh";
+                        BDG.src = typeIcons[name];
+                        stypecont.appendChild(BDG)
+                    }
+                    Rbox.appendChild(icotype(name))
+                })
+                
+    
+    const dropdownbtn = wknsclone.querySelector(".dropdown")
+    dropdownbtn.addEventListener ("click", () => {
+        stypecont.classList.toggle("ishidden")
+        Rbox.classList.toggle("ishidden")
+        dropdownbtn.classList.toggle("open")
+    })
+    
+    const tmweak = document.querySelector(".tmweak")
+    tmweak.replaceChildren(wknsclone)
+
+    const smthsmth = thingthing();
+    console.log(smthsmth)
+    
+    const offtmpl = document.querySelector(".offdispl");
+    const offclone = offtmpl.content.cloneNode(true);
+    const offcont = offclone.querySelector(".imgcont");
+    const Sbox = offclone.querySelector(".realbox")
+    smthsmth.forEach ((name, entry) => {
+        if (entry < 3) {
+            const imbdg = document.createElement("img");
+            imbdg.className = "IMh";
+            imbdg.src= typeIcons[name];
+            offcont.appendChild(imbdg) 
+        }
+        Sbox.appendChild(icotype(name))
+    })
+    
+    const Sdropdown = offclone.querySelector(".dropdown")
+    Sdropdown.addEventListener ("click", () => {
+        offcont.classList.toggle("ishidden")
+        Sbox.classList.toggle("ishidden")
+        Sdropdown.classList.toggle("open")
+    })
+    
+    const tmoffweak = document.querySelector(".tmoffweak")
+    tmoffweak.replaceChildren(offclone)
+}
