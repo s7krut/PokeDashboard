@@ -36,7 +36,19 @@ let UTeam = [null, null, null, null, null, null]
 const BIGdata = localStorage.getItem("MUTeam")
 if (BIGdata) {
     UTeam = JSON.parse(BIGdata)
+    UTeam.forEach ((data, slot ) => {
+    if (data ===null) return;
+        const activeIndex = slot;
+    const tmpkdata = data.pokemon;
+    const selectedmoves = data.moves;
+    
+    helper(activeIndex, tmpkdata, selectedmoves)
+    rx99 ()
+})
 }
+
+
+
 
 cards.forEach((card, index) => {
     card.addEventListener('click', () => {
@@ -171,30 +183,8 @@ svtm.addEventListener("click", async () => {
         
     console.log(UTeam)
     localStorage.setItem("MUTeam", JSON.stringify(UTeam))
-    const targetCard = cards[activeIndex];
-    const template = document.getElementById("pkm-tmpl")
-    const clone = template.content.cloneNode(true);
-    clone.querySelector(".pk-img").src = tmpkdata.sprites.front_default;
-    clone.querySelector(".poke-name").textContent = tmpkdata.name.toUpperCase();
-    tmpkdata.types.forEach ((typeInfo, index) => {
-        const typeUrl = typeInfo.type.url;
-        const typeId = typeUrl.split('/').filter(Boolean).pop();
-        const iconElement = clone.querySelector(`.cttp${index +1}`)
-        if (iconElement) {
-            iconElement.src = `https://raw.githubusercontent.com/pokeAPI/sprites/master/sprites/types/generation-ix/champions/small/${typeId}.png`
-        }
-       })
-    
-    const Mslot = clone.querySelectorAll(".Mslot");
-    Mslot.forEach ((slot, index) => {
-        const move = selectedmoves[index];
-        slot.textContent = move ? move.name: "-" ;
-    });
 
-
-    targetCard.innerHTML = "";
-    targetCard.appendChild(clone);
-
+    helper(activeIndex, tmpkdata, selectedmoves)
     rx99 ()
     tpkmodal.close()
 })
@@ -354,6 +344,33 @@ inpuit.addEventListener("keydown", (event) => {
         scsearch.click()
     }
 })
+
+function helper (slot, obj, moves) {
+    const targetCard = cards[slot];
+    const template = document.getElementById("pkm-tmpl")
+    const clone = template.content.cloneNode(true);
+    clone.querySelector(".pk-img").src = obj.sprites.front_default;
+    clone.querySelector(".poke-name").textContent = obj.name.toUpperCase();
+    obj.types.forEach ((typeInfo, index) => {
+        const typeUrl = typeInfo.type.url;
+        const typeId = typeUrl.split('/').filter(Boolean).pop();
+        const iconElement = clone.querySelector(`.cttp${index +1}`)
+        if (iconElement) {
+            iconElement.src = `https://raw.githubusercontent.com/pokeAPI/sprites/master/sprites/types/generation-ix/champions/small/${typeId}.png`
+        }
+       })
+    
+    const Mslot = clone.querySelectorAll(".Mslot");
+    Mslot.forEach ((slot, index) => {
+        const move = moves[index];
+        slot.textContent = move ? move.name: "-" ;
+    });
+
+
+    targetCard.replaceChildren("");
+    targetCard.appendChild(clone);
+}
+
 
 function thyliveapple(poke, types, mults) {
     console.log(mults)
