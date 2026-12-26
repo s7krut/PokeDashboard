@@ -6,7 +6,7 @@ html {
     background-color: #E6E3DC;
     background-image:  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-25 -25 150 150'%3E%3Cg opacity='0.07' fill='none' stroke='%231e242b' stroke-width='5.5'%3E%3Ccircle cx='50' cy='50' r='28'/%3E%3Cline x1='22' y1='50' x2='41' y2='50'/%3E%3Cline x1='59' y1='50' x2='78' y2='50'/%3E%3Ccircle cx='50' cy='50' r='9'/%3E%3C/g%3E%3C/svg%3E");
     background-size: 50px 50px;
-    background-repeat: space;
+    background-repeat: repeat;
 }
 
 :root {
@@ -51,6 +51,7 @@ html {
     overflow: hidden;
     transition: transform 0.15s ease;
     background-color: #f5f2eb;
+    box-shadow: 0 12px 10px rgba(0, 0, 0, 0.3);
 }
 
 .spritekj {
@@ -295,7 +296,7 @@ html {
     gap: 4px;
     padding: 10px;
     flex-direction: column;
-
+    margin-bottom: 20px;
     border-radius: 12px;
 }
 
@@ -389,6 +390,7 @@ html {
     text-align: center;
     padding: 10px 0px;
     margin: 0;
+    margin-bottom: 20px;
 }
 
 #poke-input {
@@ -437,21 +439,19 @@ html {
 
 
 .tmweak {
-    border: 4px solid black;
+    border: 4px solid var(--ink);
     border-radius: 12px;
     display: flex;
     flex-direction: column;
-    background-color: antiquewhite;
-    padding-left: 6px;
-    padding-right: 6px;
-    margin-top:10px;
-    margin-bottom: 10px;
+    background-color: var(--surface);
+    margin: 20px;
     box-sizing: border-box;
-    width: 100%;
+    width: 90vw;
     max-height: 500px;
     opacity: 1;
     overflow: hidden;
-    transition: max-height 0.3s ease, opacity 0.25s ease;
+    
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
 }
 
 .tmweak.issmol{
@@ -460,26 +460,30 @@ html {
 }
 
 .tmoffweak {
-    border: 4px solid black;
+    border: 4px solid var(--ink);
     border-radius: 12px;
     display: flex;
     flex-direction: column;
-    background-color: antiquewhite;
-    padding-left: 6px;
-    padding-right: 6px;
-    margin-top:10px;
-    margin-bottom: 10px;
+    background-color: var(--surface);
+    margin: 20px;
+    box-sizing: border-box;
+    width: 90vw;
+    max-height: 500px;
+    opacity: 1;
+    overflow: hidden;
+    
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
 }
 
 .topbar {
     border: none;
-    border-radius: 12px;
     display: flex;
     flex-direction: row;
     align-items: center;
     background: transparent;
     gap: 0px;
-    height: 65px;
+    height: 50px;
+    border-bottom: 1px solid #DCD8D0;
 }
 
 .dropdown {
@@ -499,22 +503,26 @@ html {
 
 
 
-#TeamWeaknessesid {
-    gap: 12px;
-    padding: 0px;
-    margin-left: 6px;
+.TeamWeaknessesid {
+    padding: 6px;
+    margin: 0;
+    margin-left: 10px;
+    font-size: clamp(1.05rem, 20vw, 1.15rem);
+    font-weight: 700;
+    color: var(--ink);
 }
 
 .opponentlkp {
-    border: 4px solid black;
+    border: 4px solid var(--ink);
     border-radius: 12px;
     display: flex;
     flex-direction: column;
-    background-color: antiquewhite;
+    background-color: var(--surface);
     padding: 6px;
     margin-top:10px;
     margin-bottom: 10px;
     gap: 8px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
 }
 
 .wrap {
@@ -724,25 +732,25 @@ html {
 .stypecont {
     display:flex;
     align-items: center;
-    padding: 5px;
+    gap: 5px;
+    margin-left: auto;
 }
 
 .imgcont {
     display:flex;
     align-items: center;
-    padding: 5px;
+    gap: 5px;
+    margin-left: auto;
 }
 
 .BDGh {
-    padding: 5px;
-    height: 50px;
-    width: 50px;
+    height: 32px;
+    width: 32px;
 }
 
 .IMh {
-    padding: 5px;
-    height: 50px;
-    width: 50px;  
+    height: 32px;
+    width: 32px;  
 }
 
 .realbox {
@@ -754,9 +762,7 @@ html {
     transition: max-height 0.3s ease, opacity 0.25s ease;
 }
 
-.TeamWeaknessesid {
-    font-size: clamp(0.85rem, 20vw, 0.95rem);
-}
+
 
 .styling {
     display: flex;
