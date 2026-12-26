@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap">
     <script defer src="script.js"></script>
     <meta name="google-site-verification" content="YjQ89m8n3w-rTNOX2ipcYUt5jvguomNF4PxgFwQw2kI" />
     <meta name="description" content ="Explore and Build Pokemon teams with PokedashBoard" />
@@ -46,14 +47,16 @@
     </div>
 </main>
 <dialog id="poke-modal">
-    <h2>Add/Edit PKMs</h2>
+    <div id="poi">
+        <h2 id="addedit">Add/Edit PKMs</h2> 
+    </div>
     <div id="opengate">
         <input type="text" id="poke-input" placeholder="add your PKMs" enterkeyhint="search">
         <button id="poke-search">Search</button>
     </div>
     <div id="enclose">
         <button id="clear">clearpkm</button>
-        <button class="close-btn">close</button>
+        <button class="close-btn">Done</button>
     </div>
 </dialog>
 

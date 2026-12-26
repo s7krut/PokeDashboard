@@ -131,16 +131,19 @@ svtm.addEventListener("click", async () => {
         document.getElementById("m3i").value.trim().toLowerCase().replace(/\s+/g, "-"),
         document.getElementById("m4i").value.trim().toLowerCase().replace(/\s+/g, "-")
     ]
-
+    let AError = false;
     const selectedmoves = userinputs.map(input => {
         if (input=== "") return null;
-    const foundmoveslot = tmpkdata.moves.find(slot => slot.move.name ===input);
+        const foundmoveslot = tmpkdata.moves.find(slot => slot.move.name ===input);
     if (!foundmoveslot) {
         alert(`"${input}" is not valid move for pkm!?!?!?!`);
+        AError = true;
         return null
     }
+
     return foundmoveslot.move
     });
+    if (AError === true) {return;}
 
     const rltpdata = await Promise.all(
         ATypes.map(async (type) => {
@@ -363,7 +366,7 @@ function helper (slot, obj, moves) {
     const Mslot = clone.querySelectorAll(".Mslot");
     Mslot.forEach ((slot, index) => {
         const move = moves[index];
-        slot.textContent = move ? move.name: "-" ;
+        slot.textContent = move ? move.name.replaceAll("-", " "): "-" ;
     });
 
 
