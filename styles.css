@@ -446,7 +446,7 @@ html {
     background-color: var(--surface);
     margin: 20px;
     box-sizing: border-box;
-    width: 90vw;
+    width: 85vw;
     max-height: 500px;
     opacity: 1;
     overflow: hidden;
@@ -467,7 +467,7 @@ html {
     background-color: var(--surface);
     margin: 20px;
     box-sizing: border-box;
-    width: 90vw;
+    width: 85vw;
     max-height: 500px;
     opacity: 1;
     overflow: hidden;
@@ -756,6 +756,8 @@ html {
 .realbox {
     display: flex;
     flex-wrap: wrap;
+    padding: 5px;
+    gap: 5px;
     max-height: 500px;
     overflow: hidden;
     opacity: 1;
@@ -767,17 +769,18 @@ html {
 .styling {
     display: flex;
     flex-direction: column;
-    background-color: aquamarine;
-    padding: 4px;
-    border: 1px solid black;
-    margin: 3px;
+    background-color: #FFFFFF;
+    padding: 5px;
+    border: 1px solid var(--ink);
+    border-radius: 12px;
+    width: 61px;
     align-items: center;
     transition: transform 0.05s ease;
 }
 
 .styling:hover {
     cursor: pointer;
-    transform: scale(1.14);
+    transform: scale(1.04);
 }
 
 .cartridge {
@@ -786,7 +789,8 @@ html {
 }
 
 .bigboi {
-    font-size: clamp(0.45rem, 2.8vw, 0.5rem);
+    font-size: clamp(0.7rem, 2.8vw, 0.8rem);
+    white-space: nowrap;
 }
 
 .closed {

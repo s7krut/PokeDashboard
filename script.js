@@ -226,7 +226,7 @@ function tmwkpupd() {
         if (!memb) continue;
             for (const type of typelist) {
                 if (memb.pkweakness[type] > 1) {
-                    wkCounts[type] *= 2; }
+                    wkCounts[type] *= memb.pkweakness[type]; }
                 if (memb.pkweakness[type] < 1) {
                     imsCounts[type] *= 0;}
                 if (memb.pkweakness[type] === 1) {
@@ -238,8 +238,14 @@ function tmwkpupd() {
     const Tcounst = {};       
                 for(const type of typelist) {Tcounst[type] = netrlCounts[type] * imsCounts[type] * wkCounts[type]; 
                 }
-                const weaktypes = typelist.filter(type => Tcounst[type] > 1); 
+                const weaktypes = typelist
+                .filter(type => Tcounst[type] > 1)
+                .map(type => ({name: type, mult: Tcounst[type]
+                }));
+                console.log(weaktypes)
+                
                 return weaktypes;
+                
 
 }
 
@@ -267,7 +273,12 @@ function thingthing() {
     }
 
 )
-    const blind = typelist.filter(type => scores[type] === 0);
+    const blind = typelist
+
+    .map(type =>({name: type, mults: scores[type] 
+    }))
+    .sort((a,b) => a.mults - b.mults)
+    console.log(blind)
     return blind;
 }
 
@@ -441,7 +452,7 @@ function thyliveapple(poke, types, mults) {
     pkmwknsss.replaceChildren(rollclone)
 }
 
-function icotype(name) {
+function icotype(name, mult) {
     const wrapper = document.createElement("div");
     wrapper.className = "styling";
     const img = document.createElement("img");
@@ -449,7 +460,7 @@ function icotype(name) {
     img.src = typeIcons[name]
     const text = document.createElement("span");
     text.className ="bigboi"
-    text.textContent = name.toUpperCase();
+    text.textContent = name.toUpperCase() + ` ${mult}x`;
     wrapper.append(img, text);
     return wrapper;
 }
@@ -466,10 +477,11 @@ function rx99 (breh) {
                     if (index < 3) {
                         const BDG = document.createElement("img")
                         BDG.className = "BDGh";
-                        BDG.src = typeIcons[name];
+                        BDG.src = typeIcons[name.name];
                         stypecont.appendChild(BDG)
                     }
-                    Rbox.appendChild(icotype(name))
+                    Rbox.appendChild(icotype(name.name, name.mult))
+                    
                 })
                 
     
@@ -494,10 +506,10 @@ function rx99 (breh) {
         if (entry < 3) {
             const imbdg = document.createElement("img");
             imbdg.className = "IMh";
-            imbdg.src= typeIcons[name];
+            imbdg.src= typeIcons[name.name];
             offcont.appendChild(imbdg) 
         }
-        Sbox.appendChild(icotype(name))
+        Sbox.appendChild(icotype(name.name, name.mults))
     })
     
     const Sdropdown = offclone.querySelector(".dropdown")
