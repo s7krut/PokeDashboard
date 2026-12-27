@@ -403,7 +403,7 @@ function thyliveapple(poke, types, mults) {
     const clomasroll = rollclone.querySelector(".masroll")
 
     if (lowdmg.length === 0) {
-        clolowroll.classList.add("ishidden")
+        clolowroll.parentElement.classList.add("ishidden")
     }
 
     if (higdmg.length === 0) {
@@ -411,7 +411,7 @@ function thyliveapple(poke, types, mults) {
     }
 
     if (masdmg.length === 0) {
-        clomasroll.classList.add("ishidden")
+        clomasroll.parentElement.classList.add("ishidden")
     }
 
     lowdmg.forEach ((name, index) => {  
